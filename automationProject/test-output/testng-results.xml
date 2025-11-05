@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-11-02T09:21:04 IST" name="Default suite" finished-at="2025-11-02T09:21:14 IST" duration-ms="10793">
+    <groups>
+    </groups>
+    <test started-at="2025-11-02T09:21:04 IST" name="Default test" finished-at="2025-11-02T09:21:14 IST" duration-ms="10793">
+      <class name="automationProject.DDT">
+        <test-method is-config="true" signature="setup()[pri:0, instance:automationProject.DDT@68e5eea7]" started-at="2025-11-02T09:21:04 IST" name="setup" finished-at="2025-11-02T09:21:08 IST" duration-ms="4213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="loginTest(java.lang.String,java.lang.String)[pri:0, instance:automationProject.DDT@68e5eea7]" started-at="2025-11-02T09:21:08 IST" name="loginTest" data-provider="loginData" finished-at="2025-11-02T09:21:12 IST" duration-ms="4466" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[sruthi@kran.co.in]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Parsru@123]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTest -->
+        <test-method signature="loginTest(java.lang.String,java.lang.String)[pri:0, instance:automationProject.DDT@68e5eea7]" started-at="2025-11-02T09:21:12 IST" name="loginTest" data-provider="loginData" finished-at="2025-11-02T09:21:13 IST" duration-ms="674" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[invaliduser@test.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[wrongpass]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTest -->
+        <test-method signature="loginTest(java.lang.String,java.lang.String)[pri:0, instance:automationProject.DDT@68e5eea7]" started-at="2025-11-02T09:21:13 IST" name="loginTest" data-provider="loginData" finished-at="2025-11-02T09:21:13 IST" duration-ms="527" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:automationProject.DDT@68e5eea7]" started-at="2025-11-02T09:21:13 IST" name="tearDown" finished-at="2025-11-02T09:21:14 IST" duration-ms="864" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- automationProject.DDT -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>

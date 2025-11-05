@@ -1,0 +1,9 @@
+package automationProject;
+
+import org.testng.annotations.Test;
+
+public class ImplicitWaitExampleTest {
+  @Test
+  public void f() {
+  }
+}

@@ -1,0 +1,109 @@
+package makemytrippages;
+
+import java.time.Duration;
+
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import makemytripUtil.TestUtil;
+import makemytripbase.BaseTest;
+
+public class Homepage extends  BaseTest {
+	
+	@FindBy(xpath="//span[@data-cy='closeModal' and @class='commonModal__close']")
+	WebElement closeBtn;
+	
+	@FindBy(xpath="//span[text()='Flights']")
+	WebElement flightMenu;
+	
+	
+	@FindBy(xpath="//li[text()='Round Trip']")
+	WebElement RoundTriptMenu;
+	
+	
+	@FindBy(xpath="//span[contains(text(),'From')]")
+	WebElement FromcityDropdown;
+	
+	@FindBy(xpath="//input[@placeholder='From']")
+	WebElement FromcitySearchbox;
+	
+	@FindBy(xpath="//input[@placeholder='To']")
+	WebElement TocitySearchbox;
+
+	
+	@FindBy(xpath="(//span[@class='selectedDateField appendBottom8 pointer'])[1]")
+	WebElement departuredatedropdown;
+	
+	@FindBy(xpath="(//span[@class='selectedDateField appendBottom8 pointer'])[2]")
+	WebElement returndatedatedropdown;
+	
+	String departuredate ="//div[@aria-label='%replace%' and @area-disabled='false']";
+	String returndate ="//div[@aria-label='%replace%' and @area-disabled='false']";
+	
+	
+	
+	@FindBy(xpath="//a[contains(@class,'widgetSearchBtn') and contains(text(),'Search')]")
+	WebElement searchbtn;
+
+
+	private String returnDate;
+	
+	
+	public Homepage() {
+		super();
+		PageFactory.initElements(driver, this);
+		
+	}
+	 public void closePopup() {
+	        try {
+	            closeBtn.click();
+	        } catch (Exception e) {
+	            System.out.println("Close button not found or already closed");
+	        }
+	    }
+	
+	public void selectflightMenu() {
+		flightMenu.click();
+		
+	}
+	
+	public void selectRoundTriptMenu() {
+		RoundTriptMenu.click();
+		
+	}
+	public void enterDepartureCity() {
+		FromcityDropdown.click();
+		FromcitySearchbox.sendKeys(config.getProperty("From"));
+		FromcitySearchbox.sendKeys(Keys.TAB);
+	}
+	
+	
+	
+	public void enterreturnCity() {
+		System.out.println("entering to the funtion");
+		TocitySearchbox.sendKeys(config.getProperty("To"));
+		TocitySearchbox.sendKeys(Keys.TAB);
+		 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		
+	}
+	public void enterDeparureDate() {
+		departuredatedropdown.click();
+		TestUtil date = TestUtil.getCurrentDateAndReturnDate();
+		driver.findElement(TestUtil.customXpath(departuredate, date.departureDate)).click();
+	}
+
+	public void enterReturnDate() {
+		 returndatedatedropdown.click();
+		TestUtil date = TestUtil.getCurrentDateAndReturnDate();
+		driver.findElement(TestUtil.customXpath(returnDate, date.returnDate)).click();
+	}
+	
+	public void searchbutton() {
+		searchbtn.click();
+		
+	}
+	
+
+}

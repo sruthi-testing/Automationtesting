@@ -1,0 +1,73 @@
+package makemytrippages;
+
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import makemytripbase.BaseTest;
+
+public class Homepage extends  BaseTest {
+	@FindBy(xpath="//span[text()='Flights']")
+	WebElement flightMenu;
+	
+	
+	@FindBy(xpath="//li[text()='Round Trip']")
+	WebElement RoundTriptMenu;
+	
+	
+	@FindBy(xpath="//span[contains(text(),'From')]")
+	WebElement FromcityDropdown;
+	
+	@FindBy(xpath="//input[@placeholder='From']")
+	WebElement FromcitySearchbox;
+	
+	@FindBy(xpath="//input[@placeholder='To']")
+	WebElement TocitySearchbox;
+
+	
+	@FindBy(xpath="(//span[@class='selectedDateField appendBottom8 pointer'])[1]")
+	WebElement departuredatedropdown;
+	
+	@FindBy(xpath="(//span[@class='selectedDateField appendBottom8 pointer'])[2]")
+	WebElement returndatedatedropdown;
+	
+	String deparuredate ="//div[@aria-label='%replace%' and @area-disabled='false']";
+	String returndate ="//div[@aria-label='%replace%' and @area-disabled='false']";
+	
+	
+	
+	@FindBy(xpath="//a[contains(@class,'widgetSearchBtn') and contains(text(),'Search')]")
+	WebElement searchbtn;
+	
+	
+	public Homepage() {
+		super();
+		PageFactory.initElements(driver, this);
+		
+	}
+	
+	public void selectflightMenu() {
+		flightMenu.click();
+		
+	}
+	
+	public void selectRoundTriptMenu() {
+		RoundTriptMenu.click();
+		
+	}
+	public void enterDepartureCity() {
+		FromcityDropdown.click();
+		FromcitySearchbox.sendKeys(config.getProperty("From"));
+		FromcitySearchbox.sendKeys(Keys.TAB);
+	}
+	
+	
+	
+	public void enterreturnCity() {
+		
+		TocitySearchbox.sendKeys(config.getProperty("To"));
+		TocitySearchbox.sendKeys(Keys.TAB);
+
+
+}

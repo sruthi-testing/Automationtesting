@@ -1,0 +1,22 @@
+package makemytripUtil;
+
+import java.util.Calendar;
+
+import makemytripbase.BaseTest;
+
+public class TestUtil extends BaseTest{
+	
+	
+	public static String departureDate;
+	public static String returnDate;
+	
+	
+	public static TestUtil gettCurrentDateandReturnDate() {
+		 TestUtil date = new TestUtil();
+		 Calendar cal = Calender.getInstance();
+		 cal.add(Calender.DATE, 1);
+		return date;
+		 
+	}
+
+}

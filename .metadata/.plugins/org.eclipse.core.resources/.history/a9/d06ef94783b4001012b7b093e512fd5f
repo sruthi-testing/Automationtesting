@@ -1,0 +1,20 @@
+package makemytripUtil;
+
+import java.util.Calendar;
+import java.text.SimpleDateFormat;
+import makemytripbase.BaseTest;
+
+public class TestUtil extends BaseTest {
+
+    public static String departureDate;
+    public static String returnDate;
+
+    public static TestUtil getCurrentDateAndReturnDate() {
+        TestUtil date = new TestUtil();
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.DATE,1);
+		return date; 
+		 
+	}
+
+}

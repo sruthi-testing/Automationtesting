@@ -1,0 +1,16 @@
+package PageObjectModel;
+
+import org.testng.annotations.Test;
+
+public class TestClass extends BaseClass {
+	
+	@Test
+    public void loginTest() {
+        driver.get("https://example.com/login");
+
+        PageFactory login = new PageFactory(driver);
+
+        login.login("test@gmail.com", "test123");
+    }
+
+}

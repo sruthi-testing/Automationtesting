@@ -1,0 +1,74 @@
+package automationProject;
+
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.DataProvider;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class DDT {
+
+    public static WebDriver driver;
+    WebDriverWait wait;
+
+    // -------------------- Setup --------------------
+    @BeforeClass
+    public void setup() {
+        WebDriverManager.chromedriver().setup();
+        driver = new ChromeDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().window().maximize();
+
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Open login page before tests
+        driver.get("https://admin-demo.nopcommerce.com/login?ReturnUrl=%2Fadmin%2F");
+    }
+
+    // -------------------- Data Provider --------------------
+    @DataProvider(name = "loginData")
+    public Object[][] getData() {
+        return new Object[][] {
+            {"admin@yourstore.com", "admin"},
+            {"invaliduser@test.com", "wrongpass"},
+            {"", ""}
+        };
+    }
+
+    @Test(dataProvider = "loginData")
+    public void loginTest(String username, String password) {
+        driver.findElement(By.id("Email")).clear();
+        driver.findElement(By.id("Email")).sendKeys(username);
+
+        driver.findElement(By.id("Password")).clear();
+        driver.findElement(By.id("Password")).sendKeys(password);
+
+        driver.findElement(By.cssSelector("button.login-button")).click();
+
+        // Just to print current page title after login attempt
+        System.out.println("Current Page Title: " + driver.getTitle());
+    }
+
+    }
+
+
+    // -------------------- Teardown --------------------
+    @AfterClass
+    public void tearDown() {
+        driver.quit();
+        System.out.println("Browser closed successfully.");
+    }
+}
+
+        
+        
+
+

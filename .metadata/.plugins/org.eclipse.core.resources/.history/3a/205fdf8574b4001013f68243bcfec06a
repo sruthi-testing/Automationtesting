@@ -1,0 +1,21 @@
+package makemytripUtil;
+
+import makemytripbase.BaseTest;
+import rough.Calender;
+
+public class TestUtil extends BaseTest{
+	
+	
+	public static String departureDate;
+	public static String returnDate;
+	
+	
+	public static TestUtil gettCurrentDateandReturnDate() {
+		 TestUtil date = new TestUtil();
+		 Calender cal = Calender.getInstance();
+		 cal.add(Calender.DATE, 1)
+		return date;
+		 
+	}
+
+}
